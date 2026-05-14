@@ -1,0 +1,3097 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>SonicKids — Aventura Fonética</title>
+    <style>
+      /* ═══════════════════════════════════════════════════════
+   FONTS & RESET
+═══════════════════════════════════════════════════════ */
+      @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        font-size: 16px;
+      }
+      body {
+        font-family: 'Nunito', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        position: relative;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   THEMES  (5 visuais diferentes)
+═══════════════════════════════════════════════════════ */
+      /* Theme 1 — SPACE EXPLORER (dark/neon) */
+      body.theme-space {
+        --bg1: #050818;
+        --bg2: #0a1030;
+        --panel: #0e1540ee;
+        --card: #141b4d;
+        --border: #2a3580;
+        --border2: #3d4db0;
+        --accent: #00e5ff;
+        --accent2: #7c4dff;
+        --correct: #00e676;
+        --wrong: #ff1744;
+        --text: #e8eeff;
+        --text2: #8899cc;
+        --btn-main: linear-gradient(135deg, #00e5ff, #7c4dff);
+        --btn-go: linear-gradient(135deg, #ffd740, #ff6d00);
+        --glow: 0 0 30px rgba(0, 229, 255, 0.4);
+        --glow2: 0 0 20px rgba(124, 77, 255, 0.4);
+        background:
+          radial-gradient(ellipse at 20% 30%, #0e1f6020 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 70%, #4a0e6020 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+      /* Theme 2 — JUNGLE ADVENTURE (warm/organic) */
+      body.theme-jungle {
+        --bg1: #1a3a1a;
+        --bg2: #0d2010;
+        --panel: #1e3d1eee;
+        --card: #1a3520;
+        --border: #2d5a30;
+        --border2: #4a8a4e;
+        --accent: #76ff03;
+        --accent2: #ffd740;
+        --correct: #69f0ae;
+        --wrong: #ff5252;
+        --text: #f1ffe4;
+        --text2: #8ab88a;
+        --btn-main: linear-gradient(135deg, #76ff03, #1de9b6);
+        --btn-go: linear-gradient(135deg, #ffd740, #ff6d00);
+        --glow: 0 0 30px rgba(118, 255, 3, 0.35);
+        --glow2: 0 0 20px rgba(255, 215, 64, 0.35);
+        background:
+          radial-gradient(ellipse at 30% 20%, #1a4a1040 0%, transparent 60%),
+          radial-gradient(ellipse at 70% 80%, #0a2a0840 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+      /* Theme 3 — CANDY KINGDOM (pastel/cute) */
+      body.theme-candy {
+        --bg1: #fff0f8;
+        --bg2: #f8e8ff;
+        --panel: #ffffffcc;
+        --card: #fff5fc;
+        --border: #f8c8e8;
+        --border2: #e8a0d0;
+        --accent: #e040fb;
+        --accent2: #ff4081;
+        --correct: #00c853;
+        --wrong: #f50057;
+        --text: #4a1a3a;
+        --text2: #9a6a8a;
+        --btn-main: linear-gradient(135deg, #e040fb, #ff4081);
+        --btn-go: linear-gradient(135deg, #ff6d00, #ffd740);
+        --glow: 0 0 24px rgba(224, 64, 251, 0.3);
+        --glow2: 0 0 20px rgba(255, 64, 129, 0.3);
+        background:
+          radial-gradient(ellipse at 20% 20%, #fce4ec80 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 80%, #f3e5f580 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+      /* Theme 4 — OCEAN DEEP (blue/teal) */
+      body.theme-ocean {
+        --bg1: #001430;
+        --bg2: #002050;
+        --panel: #002060ee;
+        --card: #002a6a;
+        --border: #004090;
+        --border2: #0060c0;
+        --accent: #00b8d4;
+        --accent2: #1de9b6;
+        --correct: #64ffda;
+        --wrong: #ff6090;
+        --text: #e0f7ff;
+        --text2: #7aadcc;
+        --btn-main: linear-gradient(135deg, #00b8d4, #1de9b6);
+        --btn-go: linear-gradient(135deg, #ffd740, #ff8f00);
+        --glow: 0 0 30px rgba(0, 184, 212, 0.4);
+        --glow2: 0 0 20px rgba(29, 233, 182, 0.35);
+        background:
+          radial-gradient(ellipse at 40% 20%, #003a7040 0%, transparent 65%),
+          radial-gradient(ellipse at 60% 80%, #001a5040 0%, transparent 65%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+      /* Theme 5 — VOLCANO BLAST (fiery/intense) */
+      body.theme-volcano {
+        --bg1: #1a0800;
+        --bg2: #2d0e00;
+        --panel: #1e0d00ee;
+        --card: #2a1000;
+        --border: #5a2800;
+        --border2: #8a4000;
+        --accent: #ff6d00;
+        --accent2: #ffd740;
+        --correct: #69f0ae;
+        --wrong: #ff1744;
+        --text: #fff3e0;
+        --text2: #cc9966;
+        --btn-main: linear-gradient(135deg, #ff6d00, #ffd740);
+        --btn-go: linear-gradient(135deg, #ffd740, #ff6d00);
+        --glow: 0 0 30px rgba(255, 109, 0, 0.5);
+        --glow2: 0 0 20px rgba(255, 215, 64, 0.4);
+        background:
+          radial-gradient(ellipse at 50% 100%, #5a200040 0%, transparent 60%),
+          radial-gradient(ellipse at 20% 30%, #3d100020 0%, transparent 60%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   ANIMATED BG PARTICLES
+═══════════════════════════════════════════════════════ */
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.5;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   APP SHELL
+═══════════════════════════════════════════════════════ */
+      #app {
+        position: relative;
+        z-index: 1;
+        max-width: 700px;
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding: 0 12px 24px;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   SCREEN SYSTEM
+═══════════════════════════════════════════════════════ */
+      .screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        width: 100%;
+      }
+      .screen.active {
+        display: flex;
+        animation: screenIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes screenIn {
+        from {
+          opacity: 0;
+          transform: scale(0.93) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════════════════ */
+      #topbar {
+        width: 100%;
+        padding: 12px 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .logo {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 1.7rem;
+        line-height: 1;
+        color: var(--accent);
+        text-shadow: 0 0 20px var(--accent);
+        letter-spacing: -0.5px;
+      }
+      .logo em {
+        color: var(--accent2);
+        font-style: normal;
+        text-shadow: 0 0 16px var(--accent2);
+      }
+
+      .hud-pills {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pill {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--panel);
+        border: 2px solid var(--border);
+        border-radius: 30px;
+        padding: 5px 12px;
+        font-weight: 800;
+        font-size: 0.8rem;
+        color: var(--text);
+        backdrop-filter: blur(8px);
+      }
+      .pill.p-xp {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .pill.p-life {
+        border-color: #ff6090;
+        color: #ff6090;
+      }
+      .pill.p-lvl {
+        border-color: var(--accent2);
+        color: var(--accent2);
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   WELCOME SCREEN
+═══════════════════════════════════════════════════════ */
+      .welcome-hero {
+        text-align: center;
+        padding: 24px 0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-mascot {
+        font-size: 5.5rem;
+        animation: mascotFloat 3s ease-in-out infinite;
+        filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.3));
+      }
+      @keyframes mascotFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-3deg);
+        }
+        50% {
+          transform: translateY(-16px) rotate(3deg);
+        }
+      }
+      .hero-title {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: clamp(2rem, 7vw, 3rem);
+        color: var(--text);
+        line-height: 1;
+      }
+      .hero-title .hl {
+        color: var(--accent);
+        text-shadow: 0 0 20px var(--accent);
+      }
+      .hero-sub {
+        font-size: 0.95rem;
+        color: var(--text2);
+        max-width: 360px;
+        line-height: 1.5;
+      }
+
+      /* Theme picker */
+      .theme-label {
+        font-weight: 800;
+        font-size: 0.8rem;
+        color: var(--text2);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .theme-row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .theme-dot {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+      }
+      .theme-dot.active {
+        border-color: var(--accent);
+        box-shadow: var(--glow);
+        transform: scale(1.18);
+      }
+      .theme-dot:hover {
+        transform: scale(1.12);
+      }
+      .td-space {
+        background: linear-gradient(135deg, #050818, #7c4dff);
+      }
+      .td-jungle {
+        background: linear-gradient(135deg, #1a3a1a, #76ff03);
+      }
+      .td-candy {
+        background: linear-gradient(135deg, #fff0f8, #e040fb);
+      }
+      .td-ocean {
+        background: linear-gradient(135deg, #001430, #00b8d4);
+      }
+      .td-volcano {
+        background: linear-gradient(135deg, #1a0800, #ff6d00);
+      }
+
+      /* Avatar */
+      .avatar-row {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .av-btn {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        background: var(--card);
+        border: 3px solid var(--border);
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        position: relative;
+      }
+      .av-btn.active {
+        border-color: var(--accent);
+        box-shadow: var(--glow);
+        transform: scale(1.1);
+      }
+      .av-btn:hover {
+        transform: scale(1.06);
+        border-color: var(--border2);
+      }
+      .av-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #000;
+        font-size: 0.6rem;
+        font-weight: 900;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .av-btn.active .av-badge {
+        display: flex;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   BIG BUTTONS
+═══════════════════════════════════════════════════════ */
+      .btn {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        outline: none;
+        border-radius: 50px;
+        padding: 14px 36px;
+        font-size: 1.15rem;
+        letter-spacing: 0.02em;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .btn::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.12);
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .btn:hover::before {
+        opacity: 1;
+      }
+      .btn:active {
+        transform: scale(0.95);
+      }
+      .btn-go {
+        background: var(--btn-go);
+        color: #fff;
+        font-size: 1.3rem;
+        padding: 16px 48px;
+        box-shadow:
+          0 6px 30px rgba(255, 109, 0, 0.4),
+          0 2px 0 rgba(0, 0, 0, 0.25);
+      }
+      .btn-go:hover {
+        box-shadow: 0 8px 40px rgba(255, 109, 0, 0.6);
+        transform: translateY(-2px);
+      }
+      .btn-main {
+        background: var(--btn-main);
+        color: #fff;
+        box-shadow: var(--glow);
+      }
+      .btn-ghost {
+        background: var(--panel);
+        border: 2px solid var(--border);
+        color: var(--text2);
+        backdrop-filter: blur(8px);
+      }
+      .btn-sm {
+        font-size: 0.9rem;
+        padding: 10px 22px;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   MAP / WORLD SELECT
+═══════════════════════════════════════════════════════ */
+      .world-title {
+        font-family: 'Baloo 2', cursive;
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--text);
+        text-align: center;
+      }
+      .world-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        width: 100%;
+      }
+      .world-card {
+        background: var(--card);
+        border: 2.5px solid var(--border);
+        border-radius: 20px;
+        padding: 18px 14px;
+        cursor: pointer;
+        transition: all 0.25s;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .world-card::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.04),
+          transparent
+        );
+        pointer-events: none;
+      }
+      .world-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--border2);
+        box-shadow: var(--glow);
+      }
+      .world-card.locked {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .world-card.locked:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .world-card.completed {
+        border-color: var(--correct);
+      }
+      .wc-icon {
+        font-size: 2.6rem;
+        display: block;
+        margin-bottom: 6px;
+      }
+      .wc-name {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--text);
+      }
+      .wc-desc {
+        font-size: 0.73rem;
+        color: var(--text2);
+        margin-top: 3px;
+        line-height: 1.3;
+      }
+      .wc-badge {
+        display: inline-block;
+        margin-top: 8px;
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: var(--border);
+        color: var(--text2);
+      }
+      .wc-badge.open {
+        background: rgba(0, 229, 255, 0.15);
+        color: var(--accent);
+      }
+      .wc-badge.done {
+        background: rgba(0, 230, 118, 0.15);
+        color: var(--correct);
+      }
+      .wc-badge.lock {
+        background: rgba(128, 128, 128, 0.15);
+        color: #666;
+      }
+      .wc-stars {
+        font-size: 1.1rem;
+        margin-top: 6px;
+      }
+      .lock-icon {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        font-size: 1rem;
+        opacity: 0.5;
+      }
+      .wc-progress {
+        width: 100%;
+        height: 5px;
+        background: var(--border);
+        border-radius: 5px;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+      .wc-progress-fill {
+        height: 100%;
+        background: var(--btn-main);
+        border-radius: 5px;
+        transition: width 0.5s;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   PHONEME INTRO (teach phase)
+═══════════════════════════════════════════════════════ */
+      .intro-card {
+        background: var(--panel);
+        border: 2.5px solid var(--border);
+        border-radius: 24px;
+        padding: 24px 20px;
+        width: 100%;
+        text-align: center;
+        backdrop-filter: blur(10px);
+      }
+      .phoneme-big {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 5rem;
+        color: var(--accent);
+        text-shadow: 0 0 30px var(--accent);
+        line-height: 1;
+        display: block;
+        animation: phonemePulse 2s ease-in-out infinite;
+      }
+      @keyframes phonemePulse {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 10px var(--accent));
+        }
+        50% {
+          transform: scale(1.08);
+          filter: drop-shadow(0 0 30px var(--accent));
+        }
+      }
+      .phoneme-type {
+        display: inline-block;
+        margin: 6px 4px;
+        font-size: 0.72rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+      .tag-fricative {
+        background: rgba(0, 229, 255, 0.15);
+        color: var(--accent);
+        border: 1.5px solid var(--accent);
+      }
+      .tag-plosive {
+        background: rgba(255, 109, 0, 0.15);
+        color: var(--accent2);
+        border: 1.5px solid var(--accent2);
+      }
+      .tag-voiced {
+        background: rgba(118, 255, 3, 0.15);
+        color: var(--correct);
+        border: 1.5px solid var(--correct);
+      }
+      .tag-unvoiced {
+        background: rgba(255, 109, 0, 0.15);
+        color: #ff8f00;
+        border: 1.5px solid #ff8f00;
+      }
+      .phoneme-desc {
+        font-size: 0.9rem;
+        color: var(--text2);
+        line-height: 1.5;
+        max-width: 400px;
+        margin: 10px auto;
+      }
+      .mouth-diagram {
+        width: 90px;
+        height: 90px;
+        margin: 12px auto;
+        border-radius: 50%;
+        background: var(--card);
+        border: 3px solid var(--border2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      }
+      .articulation-hint {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-top: 10px;
+        font-size: 0.82rem;
+        color: var(--text2);
+        line-height: 1.5;
+        border-left: 3px solid var(--accent);
+        text-align: left;
+      }
+      .articulation-hint strong {
+        color: var(--text);
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   GAME SCREEN
+═══════════════════════════════════════════════════════ */
+      .game-topbar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 0;
+      }
+      .progress-track {
+        flex: 1;
+        height: 12px;
+        background: var(--panel);
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1.5px solid var(--border);
+      }
+      .progress-fill {
+        height: 100%;
+        border-radius: 10px;
+        background: var(--btn-main);
+        transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 0 12px var(--accent);
+      }
+      .q-counter {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--text2);
+        white-space: nowrap;
+      }
+
+      /* Challenge card */
+      .challenge-card {
+        background: var(--panel);
+        border: 2.5px solid var(--border);
+        border-radius: 24px;
+        padding: 20px;
+        width: 100%;
+        text-align: center;
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+      }
+      .challenge-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--btn-main);
+      }
+      .challenge-type-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        padding: 4px 12px;
+        border-radius: 20px;
+        background: var(--card);
+        border: 1.5px solid var(--border2);
+        color: var(--text2);
+        margin-bottom: 10px;
+      }
+      .challenge-question {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 800;
+        font-size: clamp(1rem, 4vw, 1.3rem);
+        color: var(--text);
+        line-height: 1.35;
+      }
+      .challenge-question .highlight {
+        color: var(--accent);
+      }
+
+      /* Waveform visualizer */
+      .wave-viz {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        height: 50px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        margin: 8px 0;
+      }
+      .wave-viz.active {
+        opacity: 1;
+      }
+      .wv-bar {
+        width: 5px;
+        border-radius: 3px;
+        background: var(--accent);
+        min-height: 4px;
+        animation: wvDance 0.5s ease-in-out infinite alternate;
+        box-shadow: 0 0 6px var(--accent);
+      }
+      @keyframes wvDance {
+        to {
+          height: var(--target, 40px);
+        }
+      }
+
+      /* Play button */
+      .play-zone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0;
+      }
+      .play-btn {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        background: var(--card);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        transition: all 0.2s;
+        box-shadow:
+          var(--glow),
+          inset 0 0 20px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .play-btn:hover {
+        transform: scale(1.07);
+        box-shadow: 0 0 50px var(--accent);
+      }
+      .play-btn:active {
+        transform: scale(0.94);
+      }
+      .play-btn.playing {
+        border-color: var(--correct);
+        box-shadow: 0 0 40px rgba(0, 230, 118, 0.5);
+        animation: playPulse 1s ease-in-out infinite;
+      }
+      @keyframes playPulse {
+        0%,
+        100% {
+          box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 0 70px rgba(0, 230, 118, 0.8),
+            0 0 120px rgba(0, 230, 118, 0.3);
+        }
+      }
+      .play-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 3px solid var(--accent);
+        opacity: 0;
+        animation: ringExpand 1.2s ease-out infinite;
+      }
+      @keyframes ringExpand {
+        0% {
+          width: 0;
+          height: 0;
+          opacity: 0.8;
+        }
+        100% {
+          width: 180px;
+          height: 180px;
+          opacity: 0;
+        }
+      }
+      .play-count {
+        position: absolute;
+        bottom: -8px;
+        right: -4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--accent2);
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 900;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Baloo 2', cursive;
+      }
+      .play-hint {
+        font-size: 0.75rem;
+        color: var(--text2);
+        font-weight: 700;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   ANSWER OPTIONS
+═══════════════════════════════════════════════════════ */
+      .options-grid {
+        display: grid;
+        gap: 10px;
+        width: 100%;
+      }
+      .opts-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .opts-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .opts-4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .opt {
+        background: var(--card);
+        border: 3px solid var(--border);
+        border-radius: 18px;
+        padding: 16px 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .opt::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.06),
+          transparent
+        );
+        pointer-events: none;
+      }
+      .opt:hover:not(:disabled) {
+        border-color: var(--border2);
+        transform: scale(1.03);
+        box-shadow: var(--glow);
+      }
+      .opt:active:not(:disabled) {
+        transform: scale(0.97);
+      }
+      .opt:disabled {
+        cursor: not-allowed;
+      }
+
+      .opt-emoji {
+        font-size: 2.2rem;
+        display: block;
+        line-height: 1;
+      }
+      .opt-label {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 800;
+        font-size: 1rem;
+        color: var(--text);
+        line-height: 1.1;
+      }
+      .opt-phoneme {
+        font-size: 0.7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 10px;
+        background: var(--border);
+        color: var(--text2);
+      }
+
+      .opt.state-correct {
+        border-color: var(--correct) !important;
+        background: rgba(0, 230, 118, 0.08);
+        box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+        animation: optCorrect 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .opt.state-wrong {
+        border-color: var(--wrong) !important;
+        background: rgba(255, 23, 68, 0.08);
+        box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+        animation: optWrong 0.4s ease;
+      }
+      .opt.state-show {
+        border-color: var(--correct) !important;
+        opacity: 0.7;
+      }
+      @keyframes optCorrect {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.08);
+        }
+      }
+      @keyframes optWrong {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        20%,
+        60% {
+          transform: translateX(-6px);
+        }
+        40%,
+        80% {
+          transform: translateX(6px);
+        }
+      }
+
+      /* Check/X badges */
+      .opt-result-badge {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        font-size: 1.2rem;
+        display: none;
+      }
+      .opt.state-correct .opt-result-badge,
+      .opt.state-show .opt-result-badge {
+        display: block;
+      }
+      .opt.state-wrong .opt-result-badge {
+        display: block;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   FEEDBACK POPUP
+═══════════════════════════════════════════════════════ */
+      .feedback-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .feedback-layer.show {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .feedback-box {
+        background: var(--panel);
+        border: 4px solid;
+        border-radius: 28px;
+        padding: 24px 36px;
+        text-align: center;
+        backdrop-filter: blur(16px);
+        box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+        animation: fbPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        max-width: 340px;
+        width: 90%;
+      }
+      @keyframes fbPop {
+        from {
+          transform: scale(0.3) rotate(-10deg);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .fb-ok {
+        border-color: var(--correct);
+      }
+      .fb-bad {
+        border-color: var(--wrong);
+      }
+      .fb-emoji {
+        font-size: 3.5rem;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .fb-title {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 1.8rem;
+      }
+      .fb-ok .fb-title {
+        color: var(--correct);
+      }
+      .fb-bad .fb-title {
+        color: var(--wrong);
+      }
+      .fb-sub {
+        font-size: 0.88rem;
+        color: var(--text2);
+        margin-top: 6px;
+        line-height: 1.45;
+      }
+      .fb-phoneme-tip {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px 14px;
+        margin-top: 10px;
+        font-size: 0.82rem;
+        color: var(--text2);
+        line-height: 1.4;
+        border-left: 3px solid var(--accent);
+        text-align: left;
+      }
+      .fb-phoneme-tip strong {
+        color: var(--text);
+      }
+      .fb-xp {
+        font-size: 0.8rem;
+        color: var(--accent);
+        font-weight: 900;
+        margin-top: 8px;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   RESULTS SCREEN
+═══════════════════════════════════════════════════════ */
+      .results-card {
+        background: var(--panel);
+        border: 3px solid var(--border);
+        border-radius: 28px;
+        padding: 28px 22px;
+        width: 100%;
+        text-align: center;
+        backdrop-filter: blur(10px);
+      }
+      .results-avatar {
+        font-size: 4rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+      .results-title {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 2rem;
+        color: var(--text);
+      }
+      .results-sub {
+        font-size: 0.9rem;
+        color: var(--text2);
+        margin: 6px 0 12px;
+      }
+      .star-row {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        font-size: 2.8rem;
+        margin: 12px 0;
+      }
+      .star-item {
+        opacity: 0.25;
+        transition: all 0.4s;
+        filter: grayscale(1);
+      }
+      .star-item.lit {
+        opacity: 1;
+        filter: none;
+        animation: starPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      @keyframes starPop {
+        0% {
+          transform: scale(0) rotate(-30deg);
+        }
+        100% {
+          transform: scale(1) rotate(0);
+        }
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .stat-box {
+        background: var(--card);
+        border: 2px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 8px;
+        text-align: center;
+      }
+      .stat-val {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 1.6rem;
+        color: var(--accent);
+      }
+      .stat-key {
+        font-size: 0.7rem;
+        color: var(--text2);
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .phoneme-report {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 14px 16px;
+        text-align: left;
+        margin: 10px 0;
+      }
+      .pr-title {
+        font-weight: 900;
+        font-size: 0.82rem;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        margin-bottom: 8px;
+      }
+      .pr-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+      .pr-ph {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 1.1rem;
+        color: var(--text);
+        min-width: 28px;
+      }
+      .pr-bar-track {
+        flex: 1;
+        height: 8px;
+        background: var(--border);
+        border-radius: 5px;
+        overflow: hidden;
+      }
+      .pr-bar-fill {
+        height: 100%;
+        border-radius: 5px;
+        transition: width 0.8s;
+      }
+      .pr-pct {
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: var(--text2);
+        min-width: 34px;
+        text-align: right;
+      }
+      .fono-tip {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        border-left: 4px solid var(--accent);
+        font-size: 0.85rem;
+        color: var(--text2);
+        line-height: 1.5;
+        text-align: left;
+      }
+      .fono-tip strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   CONFETTI
+═══════════════════════════════════════════════════════ */
+      .confetti {
+        position: fixed;
+        pointer-events: none;
+        z-index: 300;
+      }
+      @keyframes cFall {
+        to {
+          transform: translateY(110vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════ */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%) translateY(0);
+        background: var(--panel);
+        border: 2px solid var(--accent);
+        border-radius: 30px;
+        padding: 10px 24px;
+        font-weight: 800;
+        font-size: 0.9rem;
+        color: var(--accent);
+        z-index: 400;
+        white-space: nowrap;
+        box-shadow: var(--glow);
+        animation:
+          toastIn 0.3s ease,
+          toastOut 0.3s ease 2.2s forwards;
+      }
+      @keyframes toastIn {
+        from {
+          transform: translateX(-50%) translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes toastOut {
+        to {
+          transform: translateX(-50%) translateY(30px);
+          opacity: 0;
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   XP BURST
+═══════════════════════════════════════════════════════ */
+      .xp-burst {
+        position: fixed;
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: var(--accent);
+        pointer-events: none;
+        z-index: 350;
+        text-shadow: 0 0 10px var(--accent);
+        animation: xpFloat 1.2s ease forwards;
+      }
+      @keyframes xpFloat {
+        0% {
+          opacity: 1;
+          transform: translateY(0) scale(0.8);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-80px) scale(1.2);
+        }
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   LEVEL UP MODAL
+═══════════════════════════════════════════════════════ */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 500;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--panel);
+        border: 3px solid var(--accent);
+        border-radius: 28px;
+        padding: 36px 28px;
+        text-align: center;
+        max-width: 340px;
+        width: 90%;
+        box-shadow: 0 0 80px var(--accent);
+        animation: modalPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes modalPop {
+        from {
+          transform: scale(0.4) rotate(-8deg);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .modal-icon {
+        font-size: 4rem;
+        display: block;
+        margin-bottom: 10px;
+        animation: iconSpin 1s ease;
+      }
+      @keyframes iconSpin {
+        0% {
+          transform: rotate(-180deg) scale(0);
+        }
+        100% {
+          transform: none;
+        }
+      }
+      .modal-title {
+        font-family: 'Baloo 2', cursive;
+        font-weight: 900;
+        font-size: 2rem;
+        color: var(--accent);
+      }
+      .modal-sub {
+        font-size: 0.9rem;
+        color: var(--text2);
+        margin: 6px 0 16px;
+      }
+
+      /* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+      @media (max-width: 480px) {
+        .logo {
+          font-size: 1.3rem;
+        }
+        .hero-mascot {
+          font-size: 4rem;
+        }
+        .world-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .play-btn {
+          width: 84px;
+          height: 84px;
+          font-size: 2.5rem;
+        }
+        .phoneme-big {
+          font-size: 3.5rem;
+        }
+        .opts-3 {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+        .av-btn {
+          width: 60px;
+          height: 60px;
+          font-size: 1.6rem;
+        }
+      }
+    
+      .whatsApp a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: #25d366;
+        color: #ffffff;
+        border-radius: 50%;
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 1rem;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.16);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .whatsApp a:hover,
+      .whatsApp a:focus {
+        box-shadow: 0 12px 22px rgba(0, 0, 0, 0.22);
+        transform: translateY(-1px);
+      }
+
+      .whatsApp-icon {
+        font-size: 1rem;
+        line-height: 1;
+        font-weight: 900;
+      }
+    </style>
+  </head>
+  <body class="theme-space">
+    <canvas id="bg-canvas"></canvas>
+
+    <div id="app">
+      <!-- TOP BAR -->
+      <div id="topbar">
+        <div class="logo">
+          <a
+            href="https://www.linkedin.com/in/fga-anagleisse"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><em>Fonoaudióloga </em>Ana <em>Gleisse</em></a
+          >
+        </div>
+        <div class="whatsApp">
+          <a
+            href="https://wa.me/5519992009215"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+          >
+            <span aria-hidden="true" class="whatsApp-icon">W</span>
+          </a>
+        </div>
+        <div class="hud-pills">
+          <div class="pill p-life">
+            <span>❤️</span><span id="hud-lives">5</span>
+          </div>
+          <div class="pill p-xp"><span>⚡</span><span id="hud-xp">0</span></div>
+          <div class="pill p-lvl">
+            <span>🎮</span><span id="hud-lvl">Nv.1</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ WELCOME ═══ -->
+      <div id="screen-welcome" class="screen active">
+        <div class="welcome-hero">
+          <span class="hero-mascot" id="hero-mascot">🦊</span>
+          <h1 class="hero-title">Missão dos <span class="hl">Sons!</span></h1>
+          <p class="hero-sub">
+            Ouça, identifique e domine os fonemas! Cada fase treina seu ouvido
+            de um jeito diferente.
+          </p>
+        </div>
+
+        <div style="width: 100%; text-align: center">
+          <p class="theme-label" style="margin-bottom: 8px">
+            🎨 Escolha o Mundo
+          </p>
+          <div class="theme-row">
+            <div
+              class="theme-dot td-space active"
+              title="Espaço"
+              onclick="setTheme('space', '🚀')"
+              data-theme="space"
+            >
+              🚀
+            </div>
+            <div
+              class="theme-dot td-jungle"
+              title="Selva"
+              onclick="setTheme('jungle', '🌿')"
+              data-theme="jungle"
+            >
+              🌿
+            </div>
+            <div
+              class="theme-dot td-candy"
+              title="Doces"
+              onclick="setTheme('candy', '🍭')"
+              data-theme="candy"
+            >
+              🍭
+            </div>
+            <div
+              class="theme-dot td-ocean"
+              title="Oceano"
+              onclick="setTheme('ocean', '🐠')"
+              data-theme="ocean"
+            >
+              🐠
+            </div>
+            <div
+              class="theme-dot td-volcano"
+              title="Vulcão"
+              onclick="setTheme('volcano', '🌋')"
+              data-theme="volcano"
+            >
+              🌋
+            </div>
+          </div>
+        </div>
+
+        <div style="width: 100%; text-align: center">
+          <p class="theme-label" style="margin-bottom: 8px">
+            👾 Seu Personagem
+          </p>
+          <div class="avatar-row">
+            <button class="av-btn active" onclick="setAvatar(this, '🦊')">
+              🦊
+              <div class="av-badge">✓</div>
+            </button>
+            <button class="av-btn" onclick="setAvatar(this, '🐸')">
+              🐸
+              <div class="av-badge">✓</div>
+            </button>
+            <button class="av-btn" onclick="setAvatar(this, '🤖')">
+              🤖
+              <div class="av-badge">✓</div>
+            </button>
+            <button class="av-btn" onclick="setAvatar(this, '🦋')">
+              🦋
+              <div class="av-badge">✓</div>
+            </button>
+            <button class="av-btn" onclick="setAvatar(this, '🐱')">
+              🐱
+              <div class="av-badge">✓</div>
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-go" onclick="goToMap()">▶ JOGAR AGORA</button>
+        <p style="font-size: 0.72rem; color: var(--text2); text-align: center">
+          Terapia Fonoaudiológica · Discriminação Auditiva · Consciência
+          Fonológica
+        </p>
+      </div>
+
+      <!-- ═══ MAP ═══ -->
+      <div id="screen-map" class="screen">
+        <h2 class="world-title">⚔️ Selecione a Missão</h2>
+        <p
+          style="
+            font-size: 0.85rem;
+            color: var(--text2);
+            text-align: center;
+            margin-top: -8px;
+          "
+        >
+          Complete cada fase para desbloquear a próxima!
+        </p>
+        <div class="world-grid" id="world-grid"></div>
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('welcome')">
+          ← Voltar
+        </button>
+      </div>
+
+      <!-- ═══ INTRO (ensino) ═══ -->
+      <div id="screen-intro" class="screen">
+        <div class="intro-card" id="intro-card">
+          <!-- filled dynamically -->
+        </div>
+        <button class="btn btn-go" onclick="startGame()" id="intro-play-btn">
+          🎮 Iniciar Desafio!
+        </button>
+        <button class="btn btn-ghost btn-sm" onclick="showScreen('map')">
+          ← Voltar
+        </button>
+      </div>
+
+      <!-- ═══ GAME ═══ -->
+      <div id="screen-game" class="screen">
+        <div class="game-topbar">
+          <button
+            class="btn btn-ghost btn-sm"
+            style="padding: 8px 14px; font-size: 0.8rem"
+            onclick="exitGame()"
+          >
+            ✕
+          </button>
+          <div class="progress-track">
+            <div
+              class="progress-fill"
+              id="progress-fill"
+              style="width: 0%"
+            ></div>
+          </div>
+          <span class="q-counter" id="q-counter">1/8</span>
+        </div>
+
+        <div class="challenge-card" id="challenge-card">
+          <div class="challenge-type-tag" id="challenge-type-tag">
+            🎧 Escute
+          </div>
+          <p class="challenge-question" id="challenge-question">
+            Carregando...
+          </p>
+        </div>
+
+        <div class="play-zone">
+          <div style="position: relative">
+            <button class="play-btn" id="play-btn" onclick="playSound()">
+              <span id="play-icon">▶️</span>
+              <div class="play-ring"></div>
+              <div class="play-count" id="play-count" style="display: none">
+                0
+              </div>
+            </button>
+          </div>
+          <div class="wave-viz" id="wave-viz"></div>
+          <span class="play-hint" id="play-hint">Toque para ouvir</span>
+        </div>
+
+        <div class="options-grid" id="options-grid"></div>
+      </div>
+
+      <!-- ═══ RESULTS ═══ -->
+      <div id="screen-results" class="screen">
+        <div class="results-card">
+          <span class="results-avatar" id="res-avatar">🦊</span>
+          <h2 class="results-title" id="res-title">Fase Completa!</h2>
+          <p class="results-sub" id="res-sub">Ótimo trabalho!</p>
+          <div class="star-row">
+            <span class="star-item" id="star1">⭐</span>
+            <span class="star-item" id="star2">⭐</span>
+            <span class="star-item" id="star3">⭐</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div
+                class="stat-val"
+                id="res-correct"
+                style="color: var(--correct)"
+              >
+                0
+              </div>
+              <div class="stat-key">✔ Acertos</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="res-wrong" style="color: var(--wrong)">
+                0
+              </div>
+              <div class="stat-key">✘ Erros</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="res-xp">0</div>
+              <div class="stat-key">⚡ XP</div>
+            </div>
+          </div>
+          <div class="phoneme-report" id="phoneme-report"></div>
+          <div class="fono-tip" id="fono-tip"></div>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              justify-content: center;
+              flex-wrap: wrap;
+              margin-top: 16px;
+            "
+          >
+            <button class="btn btn-main btn-sm" onclick="replayLevel()">
+              🔄 Repetir
+            </button>
+            <button class="btn btn-go btn-sm" onclick="nextLevel()">
+              ➡ Próxima Fase
+            </button>
+            <button class="btn btn-ghost btn-sm" onclick="showScreen('map')">
+              🗺 Mapa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback overlay -->
+    <div class="feedback-layer" id="feedback-layer">
+      <div class="feedback-box" id="feedback-box">
+        <span class="fb-emoji" id="fb-emoji">🎉</span>
+        <div class="fb-title" id="fb-title">Incrível!</div>
+        <div class="fb-sub" id="fb-sub"></div>
+        <div class="fb-phoneme-tip" id="fb-phoneme-tip"></div>
+        <div class="fb-xp" id="fb-xp"></div>
+      </div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div class="modal-overlay" id="levelup-modal">
+      <div class="modal-box">
+        <span class="modal-icon">🏆</span>
+        <div class="modal-title" id="modal-title">LEVEL UP!</div>
+        <div class="modal-sub" id="modal-sub">Você subiu de nível!</div>
+        <button class="btn btn-main" onclick="closeModal()">Continuar →</button>
+      </div>
+    </div>
+
+    <script>
+      /* ══════════════════════════════════════════════════════
+   BG CANVAS PARTICLES
+══════════════════════════════════════════════════════ */
+      ;(function () {
+        const canvas = document.getElementById('bg-canvas')
+        const ctx = canvas.getContext('2d')
+        let particles = [],
+          W,
+          H,
+          raf
+
+        function resize() {
+          W = canvas.width = window.innerWidth
+          H = canvas.height = window.innerHeight
+        }
+        resize()
+        window.addEventListener('resize', resize)
+
+        function mkParticle() {
+          const theme = document.body.className.replace('theme-', '')
+          const colors = {
+            space: ['#00e5ff', '#7c4dff', '#ffffff'],
+            jungle: ['#76ff03', '#ffd740', '#1de9b6'],
+            candy: ['#e040fb', '#ff4081', '#ffd740'],
+            ocean: ['#00b8d4', '#1de9b6', '#ffffff'],
+            volcano: ['#ff6d00', '#ffd740', '#ff3d00'],
+          }
+          const palette = colors[theme] || colors.space
+          return {
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 2.5 + 0.5,
+            dx: (Math.random() - 0.5) * 0.4,
+            dy: -Math.random() * 0.5 - 0.1,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: Math.random() * 0.5 + 0.1,
+            flicker: Math.random() * 2,
+          }
+        }
+
+        for (let i = 0; i < 55; i++) particles.push(mkParticle())
+
+        function draw(t) {
+          ctx.clearRect(0, 0, W, H)
+          particles.forEach((p) => {
+            p.x += p.dx
+            p.y += p.dy
+            p.flicker += 0.03
+            const a = p.alpha * (0.7 + 0.3 * Math.sin(p.flicker))
+            ctx.beginPath()
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+            ctx.fillStyle = p.color
+            ctx.globalAlpha = a
+            ctx.fill()
+            ctx.globalAlpha = 1
+            if (p.y < -10 || p.x < -10 || p.x > W + 10)
+              Object.assign(p, mkParticle(), {
+                y: H + 10,
+                x: Math.random() * W,
+              })
+          })
+          raf = requestAnimationFrame(draw)
+        }
+        draw()
+        // rebuild colors on theme change
+        window._rebuildParticles = () => {
+          particles = particles.map(() => mkParticle())
+        }
+      })()
+
+      /* ══════════════════════════════════════════════════════
+   WAVEFORM BUILDER
+══════════════════════════════════════════════════════ */
+      ;(function () {
+        const wv = document.getElementById('wave-viz')
+        for (let i = 0; i < 20; i++) {
+          const b = document.createElement('div')
+          b.className = 'wv-bar'
+          const h = Math.random() * 36 + 4
+          b.style.cssText = `height:4px;--target:${h}px;animation-delay:${i * 0.05}s;animation-duration:${0.4 + Math.random() * 0.4}s`
+          wv.appendChild(b)
+        }
+      })()
+
+      /* ══════════════════════════════════════════════════════
+   GAME DATA — FONEMAS FRICATIVOS & PLOSIVOS
+══════════════════════════════════════════════════════ */
+      const PHONEME_DATA = {
+        // FASE 1: Plosivas surdas P / T / K
+        plosivas_surdas: {
+          id: 'plosivas_surdas',
+          world: 0,
+          name: 'Plosivas Surdas',
+          icon: '💥',
+          description: 'Sons explosivos sem voz: P, T, K',
+          accent: 'orange',
+          phonemes: [
+            {
+              ph: 'P',
+              type: 'plosiva',
+              voice: false,
+              emoji: '👄',
+              label: 'P de PATO',
+              hint: 'Junte os lábios e solte o ar de uma vez!',
+              words: ['PATO', 'PIPA', 'PULA', 'PAPA', 'PULO'],
+              color: '#ff6d00',
+            },
+            {
+              ph: 'T',
+              type: 'plosiva',
+              voice: false,
+              emoji: '👅',
+              label: 'T de TATU',
+              hint: 'Coloque a língua atrás dos dentes e solte o ar!',
+              words: ['TATU', 'TOCA', 'TELA', 'TOCA', 'TUBO'],
+              color: '#ff8f00',
+            },
+            {
+              ph: 'K',
+              type: 'plosiva',
+              voice: false,
+              emoji: '🐢',
+              label: 'K de CAJU',
+              hint: 'Levante o fundo da língua no céu da boca!',
+              words: ['CAJU', 'CAMA', 'COPO', 'CUCA', 'CALO'],
+              color: '#ffa000',
+            },
+          ],
+          questions: [
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'PATO',
+              answer: '🦆 Pato',
+              opts: ['🦆 Pato', '🐢 Tatu', '☕ Copo', '🎯 Bola'],
+              phoneme: 'P',
+              tip: 'P é plosiva surda bilabial — os dois lábios se fecham!',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'TATU',
+              answer: '🐢 Tatu',
+              opts: ['🦆 Pato', '🐢 Tatu', '🪁 Pipa', '🧢 Tubo'],
+              phoneme: 'T',
+              tip: 'T é plosiva surda alveolar — a língua toca os alvéolos.',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'PA... TA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'P/T',
+              tip: 'PA e TA têm lugar de articulação diferente: lábios vs alvéolos.',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'PIPA',
+              answer: 'P',
+              opts: ['P', 'T', 'K', 'B'],
+              phoneme: 'P',
+              tip: 'O P começa com fechamento dos dois lábios!',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'CAJU',
+              answer: '🌰 Caju',
+              opts: ['🌰 Caju', '🧁 Pão', '🐢 Tatu', '☕ Café'],
+              phoneme: 'K',
+              tip: 'K/C é plosiva surda velar — o fundo da língua sobe!',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'TOCA',
+              answer: 'T',
+              opts: ['P', 'T', 'K', 'D'],
+              phoneme: 'T',
+              tip: 'Sinta a língua bater nos alvéolos dentais!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'KA... KA',
+              answer: 'IGUAIS',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'K',
+              tip: 'Iguais! O mesmo som K repetido duas vezes.',
+            },
+            {
+              type: 'contagem',
+              text: 'Quantas sílabas tem a palavra?',
+              sound: 'PATO',
+              answer: '2️⃣ Duas',
+              opts: ['1️⃣ Uma', '2️⃣ Duas', '3️⃣ Três', '4️⃣ Quatro'],
+              phoneme: 'P',
+              tip: 'PA-TO: duas sílabas! Bata palmas para sentir.',
+            },
+          ],
+          tip: 'Plosivas surdas (P, T, K) são sons "explosivos" — o ar fica preso e é liberado de uma vez. Sem vibração das pregas vocais.',
+        },
+
+        // FASE 2: Plosivas sonoras B / D / G
+        plosivas_sonoras: {
+          id: 'plosivas_sonoras',
+          world: 1,
+          name: 'Plosivas Sonoras',
+          icon: '🥁',
+          description: 'Sons explosivos com voz: B, D, G',
+          accent: 'blue',
+          phonemes: [
+            {
+              ph: 'B',
+              type: 'plosiva',
+              voice: true,
+              emoji: '🐝',
+              label: 'B de BOLA',
+              hint: 'Como P, mas vibre a voz!',
+              words: ['BOLA', 'BOCA', 'BOLO', 'BIDU', 'BATE'],
+              color: '#2979ff',
+            },
+            {
+              ph: 'D',
+              type: 'plosiva',
+              voice: true,
+              emoji: '🦷',
+              label: 'D de DADO',
+              hint: 'Como T, mas vibre a voz!',
+              words: ['DADO', 'DEDO', 'DONO', 'DOCA', 'DUNA'],
+              color: '#304ffe',
+            },
+            {
+              ph: 'G',
+              type: 'plosiva',
+              voice: true,
+              emoji: '🐊',
+              label: 'G de GATO',
+              hint: 'Como K, mas vibre a voz!',
+              words: ['GATO', 'GALO', 'GOLA', 'GUDA', 'GOMA'],
+              color: '#6200ea',
+            },
+          ],
+          questions: [
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'BOLA',
+              answer: '⚽ Bola',
+              opts: ['⚽ Bola', '🐸 Sapo', '🐱 Gato', '🎯 Dado'],
+              phoneme: 'B',
+              tip: 'B é plosiva bilabial SONORA. Coloque a mão na garganta — você sente a vibração!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'BA... PA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'B/P',
+              tip: 'BA e PA diferem só pela voz: B vibra, P não! São pares mínimos.',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'DADO',
+              answer: 'D',
+              opts: ['T', 'D', 'G', 'B'],
+              phoneme: 'D',
+              tip: 'D vibrante! Língua nos alvéolos com vibração das pregas vocais.',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'GATO',
+              answer: '🐱 Gato',
+              opts: ['🐱 Gato', '⚽ Bola', '🎲 Dado', '🦆 Pato'],
+              phoneme: 'G',
+              tip: 'G é plosiva velar sonora. O fundo da língua vibra!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'DA... TA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'D/T',
+              tip: 'DA e TA são par mínimo! Mesmo lugar, diferente voz.',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'GOLA',
+              answer: 'G',
+              opts: ['K', 'G', 'B', 'D'],
+              phoneme: 'G',
+              tip: 'G é o par sonoro do K. Mesma posição, mas com voz!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'BA... BA',
+              answer: 'IGUAIS',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'B',
+              tip: 'Iguais! O mesmo som B duas vezes.',
+            },
+            {
+              type: 'contagem',
+              text: 'Quantas sílabas tem a palavra?',
+              sound: 'DADO',
+              answer: '2️⃣ Duas',
+              opts: ['1️⃣ Uma', '2️⃣ Duas', '3️⃣ Três', '4️⃣ Quatro'],
+              phoneme: 'D',
+              tip: 'DA-DO: duas sílabas. Palmas ajudam a sentir o ritmo!',
+            },
+          ],
+          tip: 'Plosivas sonoras (B, D, G) são os "pares com voz" das plosivas surdas. Coloque a mão na garganta para sentir a diferença!',
+        },
+
+        // FASE 3: Fricativas surdas F / S
+        fricativas_surdas: {
+          id: 'fricativas_surdas',
+          world: 2,
+          name: 'Fricativas Surdas',
+          icon: '💨',
+          description: 'Sons de "vento" sem voz: F, S',
+          accent: 'cyan',
+          phonemes: [
+            {
+              ph: 'F',
+              type: 'fricativa',
+              voice: false,
+              emoji: '🌬️',
+              label: 'F de FACA',
+              hint: 'Dentes superiores no lábio inferior, sopre!',
+              words: ['FACA', 'FITA', 'FOTO', 'FOCO', 'FUMA'],
+              color: '#00e5ff',
+            },
+            {
+              ph: 'S',
+              type: 'fricativa',
+              voice: false,
+              emoji: '🐍',
+              label: 'S de SAPO',
+              hint: 'Língua perto dos dentes, faça "ssss"!',
+              words: ['SAPO', 'SUCO', 'SOLA', 'SINO', 'SECO'],
+              color: '#1de9b6',
+            },
+          ],
+          questions: [
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'FACA',
+              answer: '🔪 Faca',
+              opts: ['🔪 Faca', '🐸 Sapo', '🦆 Pato', '🎯 Bola'],
+              phoneme: 'F',
+              tip: 'F é fricativa labiodental surda. O ar "vaza" entre dentes e lábio!',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'SAPO',
+              answer: '🐸 Sapo',
+              opts: ['🔪 Faca', '🐸 Sapo', '☕ Café', '🌸 Rosa'],
+              phoneme: 'S',
+              tip: 'S é fricativa alveolar surda. "Ssss" como uma cobra!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'FA... SA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'F/S',
+              tip: 'FA e SA têm pontos de articulação diferentes: dentes vs alvéolos.',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'FITA',
+              answer: 'F',
+              opts: ['F', 'S', 'V', 'Z'],
+              phoneme: 'F',
+              tip: 'F — sinta os dentes no lábio inferior e o ar saindo!',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'SUCO',
+              answer: 'S',
+              opts: ['F', 'S', 'X', 'Z'],
+              phoneme: 'S',
+              tip: 'S — língua para frente, dentes quase fechados, "ssss"!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'SA... SA',
+              answer: 'IGUAIS',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'S',
+              tip: 'Iguais! Mesmo som fricativo S repetido.',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'SINO',
+              answer: '🔔 Sino',
+              opts: ['🔔 Sino', '🔪 Fita', '🐍 Cobra', '🧁 Bolo'],
+              phoneme: 'S',
+              tip: 'SI começa com S fricativo! Escute o som de "vento".',
+            },
+            {
+              type: 'contagem',
+              text: 'Quantas sílabas tem a palavra?',
+              sound: 'FACA',
+              answer: '2️⃣ Duas',
+              opts: ['1️⃣ Uma', '2️⃣ Duas', '3️⃣ Três', '4️⃣ Quatro'],
+              phoneme: 'F',
+              tip: 'FA-CA: duas sílabas. Conte com as palmas!',
+            },
+          ],
+          tip: 'Fricativas surdas (F, S) são sons contínuos de "vento" — o ar passa por uma passagem estreita sem vibrar as pregas vocais.',
+        },
+
+        // FASE 4: Fricativas sonoras V / Z
+        fricativas_sonoras: {
+          id: 'fricativas_sonoras',
+          world: 3,
+          name: 'Fricativas Sonoras',
+          icon: '🐝',
+          description: 'Sons de "buzzing" com voz: V, Z',
+          accent: 'green',
+          phonemes: [
+            {
+              ph: 'V',
+              type: 'fricativa',
+              voice: true,
+              emoji: '🌬️',
+              label: 'V de VACA',
+              hint: 'Como F, mas vibre a voz! Sente a vibração?',
+              words: ['VACA', 'VELA', 'VIDA', 'VOTO', 'VEJA'],
+              color: '#00e676',
+            },
+            {
+              ph: 'Z',
+              type: 'fricativa',
+              voice: true,
+              emoji: '🐝',
+              label: 'Z de ZERO',
+              hint: 'Como S, mas vibre! "Zzzz" como abelha!',
+              words: ['ZERO', 'ZONA', 'ZUMO', 'ZELE', 'ZUZA'],
+              color: '#69f0ae',
+            },
+          ],
+          questions: [
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'VACA',
+              answer: '🐄 Vaca',
+              opts: ['🐄 Vaca', '🔪 Faca', '🐸 Sapo', '⚡ Zero'],
+              phoneme: 'V',
+              tip: 'V é o par sonoro do F! Mesma posição, mas com vibração nas pregas.',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'VA... FA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'V/F',
+              tip: 'VA e FA são par mínimo de sonoridade! A diferença é só a voz.',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'ZERO',
+              answer: 'Z',
+              opts: ['S', 'Z', 'V', 'F'],
+              phoneme: 'Z',
+              tip: 'Z é como uma abelha — "zzzz"! Par sonoro do S.',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'ZA... SA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'Z/S',
+              tip: 'ZA e SA são par mínimo! Coloque a mão na garganta para sentir.',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'VELA',
+              answer: '🕯️ Vela',
+              opts: ['🕯️ Vela', '🐄 Faca', '🐝 Zebra', '⚽ Bola'],
+              phoneme: 'V',
+              tip: 'V — dentes no lábio e vibre! Diferente do F que não vibra.',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'ZA... ZA',
+              answer: 'IGUAIS',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'Z',
+              tip: 'Iguais! Mesmo Z duas vezes. Abelha zumbindo!',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'VIDA',
+              answer: 'V',
+              opts: ['F', 'V', 'B', 'Z'],
+              phoneme: 'V',
+              tip: 'VI começa com V fricativo sonoro bilabial!',
+            },
+            {
+              type: 'contagem',
+              text: 'Quantas sílabas tem a palavra?',
+              sound: 'VACA',
+              answer: '2️⃣ Duas',
+              opts: ['1️⃣ Uma', '2️⃣ Duas', '3️⃣ Três', '4️⃣ Quatro'],
+              phoneme: 'V',
+              tip: 'VA-CA: duas sílabas. Palmas para sentir o ritmo!',
+            },
+          ],
+          tip: 'Fricativas sonoras (V, Z) são os "pares zumbidores" de F e S. Com a mão na garganta, você sente a vibração das pregas vocais!',
+        },
+
+        // FASE 5: Fricativas complexas X / LH / NH
+        fricativas_complexas: {
+          id: 'fricativas_complexas',
+          world: 4,
+          name: 'Sons Especiais',
+          icon: '✨',
+          description: 'Fricativas complexas: X, LH, NH',
+          accent: 'purple',
+          phonemes: [
+            {
+              ph: 'X',
+              type: 'fricativa',
+              voice: false,
+              emoji: '🌬️',
+              label: 'X de XÍCARA',
+              hint: 'Faça "shhhh" de silêncio!',
+              words: ['XÍCARA', 'XELIM', 'XADREZ', 'XERIFE'],
+              color: '#7c4dff',
+            },
+            {
+              ph: 'LH',
+              type: 'lateral',
+              voice: true,
+              emoji: '🦁',
+              label: 'LH de FILHO',
+              hint: 'Língua no céu da boca, voz!',
+              words: ['FILHO', 'PALHA', 'MALHA', 'TELHA'],
+              color: '#d500f9',
+            },
+            {
+              ph: 'NH',
+              type: 'nasal',
+              voice: true,
+              emoji: '🦷',
+              label: 'NH de NINHO',
+              hint: 'Nasal palatal — som saindo pelo nariz!',
+              words: ['NINHO', 'BANHO', 'SONHO', 'RANHO'],
+              color: '#aa00ff',
+            },
+          ],
+          questions: [
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'XÍCARA',
+              answer: '☕ Xícara',
+              opts: ['☕ Xícara', '🦁 Filho', '🐦 Ninho', '🎯 Dado'],
+              phoneme: 'X',
+              tip: 'X/SH é fricativa palato-alveolar. "Shhhh!" como pedindo silêncio!',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'FILHO',
+              answer: '👦 Filho',
+              opts: ['👦 Filho', '☕ Xícara', '🐦 Ninho', '🌾 Palha'],
+              phoneme: 'LH',
+              tip: 'LH é lateral palatal. A língua toca o palato duro!',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'NINHO',
+              answer: 'NH',
+              opts: ['N', 'NH', 'M', 'LH'],
+              phoneme: 'NH',
+              tip: 'NH é nasal palatal. O ar sai pelo nariz com a língua no palato!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'XA... SA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'X/S',
+              tip: 'XA e SA parecem similares, mas o X é mais "gordo" que o S!',
+            },
+            {
+              type: 'escuta_escolhe',
+              text: 'Qual figura você ouviu?',
+              sound: 'BANHO',
+              answer: '🛁 Banho',
+              opts: ['🛁 Banho', '☕ Xícara', '🌾 Palha', '👦 Filho'],
+              phoneme: 'NH',
+              tip: 'BaNHo: NH no meio da palavra! Humm... som nasal!',
+            },
+            {
+              type: 'inicio',
+              text: 'Qual som INICIA esta palavra?',
+              sound: 'XELIM',
+              answer: 'X',
+              opts: ['S', 'X', 'LH', 'NH'],
+              phoneme: 'X',
+              tip: 'X começa como "sh" — palato-alveolar fricativa!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'LHA... LHA',
+              answer: 'IGUAIS',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'LH',
+              tip: 'Iguais! Mesmo som LH repetido. A língua no palato!',
+            },
+            {
+              type: 'contagem',
+              text: 'Quantas sílabas tem a palavra?',
+              sound: 'BANHO',
+              answer: '2️⃣ Duas',
+              opts: ['1️⃣ Uma', '2️⃣ Duas', '3️⃣ Três', '4️⃣ Quatro'],
+              phoneme: 'NH',
+              tip: 'BA-NHO: duas sílabas. O NH fica na segunda!',
+            },
+          ],
+          tip: 'Estes sons especiais do português precisam de movimentos precisos da língua. Praticar espelho é muito útil!',
+        },
+
+        // FASE 6: Confronto P×B F×V S×Z
+        confronto: {
+          id: 'confronto',
+          world: 5,
+          name: 'Batalha dos Pares!',
+          icon: '⚔️',
+          description: 'Diferencia pares: P/B, F/V, S/Z',
+          accent: 'red',
+          phonemes: [
+            {
+              ph: 'P×B',
+              type: 'par',
+              voice: false,
+              emoji: '🥊',
+              label: 'P vs B',
+              hint: 'Lábios juntos — P sem voz, B com voz!',
+              words: ['PALA/BALA', 'PATO/BATO', 'PICA/BICA'],
+              color: '#ff1744',
+            },
+            {
+              ph: 'F×V',
+              type: 'par',
+              voice: false,
+              emoji: '⚡',
+              label: 'F vs V',
+              hint: 'Dentes no lábio — F sem voz, V com voz!',
+              words: ['FACA/VACA', 'FELA/VELA', 'FINO/VINO'],
+              color: '#ff6d00',
+            },
+            {
+              ph: 'S×Z',
+              type: 'par',
+              voice: false,
+              emoji: '🐍',
+              label: 'S vs Z',
+              hint: 'Língua nos dentes — S sem voz, Z com voz!',
+              words: ['SELA/ZELA', 'SEBO/ZEBRA'],
+              color: '#ffd740',
+            },
+          ],
+          questions: [
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">PALA</span> ou <span class="highlight">BALA</span>?',
+              sound: 'BALA',
+              answer: '🍬 BALA',
+              opts: ['🪃 PALA', '🍬 BALA'],
+              phoneme: 'P×B',
+              tip: 'Par mínimo clássico! A única diferença é a sonoridade do fonema inicial.',
+            },
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">FACA</span> ou <span class="highlight">VACA</span>?',
+              sound: 'VACA',
+              answer: '🐄 VACA',
+              opts: ['🔪 FACA', '🐄 VACA'],
+              phoneme: 'F×V',
+              tip: 'F e V são pares mínimos de sonoridade. Mão na garganta!',
+            },
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">PATO</span> ou <span class="highlight">BATO</span>?',
+              sound: 'PATO',
+              answer: '🦆 PATO',
+              opts: ['🦆 PATO', '🥊 BATO'],
+              phoneme: 'P×B',
+              tip: 'PATO vs BATO — a diferença é só a voz na plosiva inicial!',
+            },
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">VELA</span> ou <span class="highlight">FELA</span>?',
+              sound: 'VELA',
+              answer: '🕯️ VELA',
+              opts: ['🕯️ VELA', '🎯 FELA'],
+              phoneme: 'F×V',
+              tip: 'V tem vibração, F não! Sente na garganta?',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'SELA... ZELA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'S×Z',
+              tip: 'S e Z são par mínimo fonológico clássico do português!',
+            },
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">SAPO</span> ou <span class="highlight">ZAPO</span>?',
+              sound: 'SAPO',
+              answer: '🐸 SAPO',
+              opts: ['🐸 SAPO', '⚡ ZAPO'],
+              phoneme: 'S×Z',
+              tip: 'SAPO começa com S surdo. ZAPO seria com Z sonoro!',
+            },
+            {
+              type: 'igual_diferente',
+              text: 'Os sons são IGUAIS ou DIFERENTES?',
+              sound: 'PA... BA',
+              answer: 'DIFERENTES',
+              opts: ['✅ Iguais', '❌ Diferentes'],
+              phoneme: 'P×B',
+              tip: 'PA e BA parecem iguais mas diferem na voz! Fundamental para leitura.',
+            },
+            {
+              type: 'par_minimo',
+              text: 'Você ouviu <span class="highlight">FITA</span> ou <span class="highlight">VITA</span>?',
+              sound: 'FITA',
+              answer: '🎗️ FITA',
+              opts: ['🎗️ FITA', '🎬 VITA'],
+              phoneme: 'F×V',
+              tip: 'FITA começa com F labiodental surdo — sem vibração!',
+            },
+          ],
+          tip: 'Pares mínimos são palavras que diferem em apenas um fonema. Dominá-los é essencial para a consciência fonológica e alfabetização!',
+        },
+      }
+
+      const WORLD_LIST = [
+        { key: 'plosivas_surdas', req: 0 },
+        { key: 'plosivas_sonoras', req: 1 },
+        { key: 'fricativas_surdas', req: 2 },
+        { key: 'fricativas_sonoras', req: 3 },
+        { key: 'fricativas_complexas', req: 4 },
+        { key: 'confronto', req: 5 },
+      ]
+
+      const FONO_TIPS = {
+        plosivas_surdas:
+          '💡 Dica clínica: Para trabalhar P, T, K, peça para a criança sentir o "bafo" de ar na mão. Essas consoantes produzem uma aspiração audível!',
+        plosivas_sonoras:
+          '💡 Dica clínica: Para B, D, G, use o "teste da garganta" — mão no pescoço para sentir a vibração. Compare com o par surdo.',
+        fricativas_surdas:
+          '💡 Dica clínica: F e S são muito comuns em erros de substituição. Use sopros de papel e penas para visualizar o fluxo de ar.',
+        fricativas_sonoras:
+          '💡 Dica clínica: V e Z exigem vibração. Atividades com abelhas (zzzz) e ventiladores (vvvv) tornam o aprendizado concreto!',
+        fricativas_complexas:
+          '💡 Dica clínica: X, LH e NH são palatais — a língua sobe. Atividades de "língua de gato" ajudam na propriocepção.',
+        confronto:
+          '💡 Dica clínica: Pares mínimos são ferramenta essencial em fonoaudiologia. A criança perceber a diferença auditivamente precede a produção correta.',
+      }
+
+      const CHEERS_OK = [
+        '🎉 Incrível!',
+        '⭐ Perfeito!',
+        '🥳 Muito bem!',
+        '🔥 Arrasou!',
+        '💪 Sensacional!',
+        '🎯 Certeiro!',
+        '✨ Fantástico!',
+        '🌟 Show!',
+      ]
+      const CHEERS_BAD = [
+        '😅 Quase lá!',
+        '🤔 Tente de novo!',
+        '💡 Escuta mais!',
+        '🎧 Ouça de novo!',
+        '💪 Não desista!',
+      ]
+
+      /* ══════════════════════════════════════════════════════
+   STATE
+══════════════════════════════════════════════════════ */
+      let G = {
+        avatar: '🦊',
+        theme: 'space',
+        xp: 0,
+        level: 1,
+        lives: 5,
+        worldsDone: new Set(),
+        currentWorld: null,
+        questions: [],
+        qIdx: 0,
+        correct: 0,
+        wrong: 0,
+        playCount: 0,
+        answered: false,
+        phonemeStats: {}, // { phoneme: { ok, miss } }
+        earnedXP: 0,
+      }
+
+      /* ══════════════════════════════════════════════════════
+   SCREEN NAVIGATION
+══════════════════════════════════════════════════════ */
+      function showScreen(id) {
+        document
+          .querySelectorAll('.screen')
+          .forEach((s) => s.classList.remove('active'))
+        document.getElementById('screen-' + id).classList.add('active')
+        window.scrollTo(0, 0)
+      }
+
+      /* ══════════════════════════════════════════════════════
+   SETTINGS
+══════════════════════════════════════════════════════ */
+      function setTheme(t, icon) {
+        G.theme = t
+        document.body.className = 'theme-' + t
+        document
+          .querySelectorAll('.theme-dot')
+          .forEach((d) => d.classList.toggle('active', d.dataset.theme === t))
+        document.getElementById('hero-mascot').textContent = icon
+        window._rebuildParticles?.()
+      }
+
+      function setAvatar(btn, av) {
+        G.avatar = av
+        document
+          .querySelectorAll('.av-btn')
+          .forEach((b) => b.classList.remove('active'))
+        btn.classList.add('active')
+        updateHUD()
+      }
+
+      function updateHUD() {
+        document.getElementById('hud-xp').textContent = G.xp
+        document.getElementById('hud-lives').textContent = G.lives
+        document.getElementById('hud-lvl').textContent = 'Nv.' + G.level
+      }
+
+      /* ══════════════════════════════════════════════════════
+   MAP
+══════════════════════════════════════════════════════ */
+      function goToMap() {
+        buildMap()
+        showScreen('map')
+      }
+
+      function buildMap() {
+        const grid = document.getElementById('world-grid')
+        grid.innerHTML = ''
+        WORLD_LIST.forEach((w, i) => {
+          const data = PHONEME_DATA[w.key]
+          const unlocked = G.worldsDone.size >= w.req
+          const done = G.worldsDone.has(w.key)
+          const stars = done ? '⭐⭐⭐' : ''
+          const badge = done ? 'done' : unlocked ? 'open' : 'lock'
+          const badgeText = done
+            ? '✓ Completo'
+            : unlocked
+              ? '▶ Jogar'
+              : '🔒 Bloqueado'
+          const progress = done ? 100 : unlocked ? 0 : 0
+
+          const card = document.createElement('div')
+          card.className =
+            'world-card' +
+            (done ? ' completed' : '') +
+            (unlocked ? '' : ' locked')
+          card.innerHTML = `
+      ${!unlocked ? '<span class="lock-icon">🔒</span>' : ''}
+      <span class="wc-icon">${data.icon}</span>
+      <div class="wc-name">${data.name}</div>
+      <div class="wc-desc">${data.description}</div>
+      <div class="wc-stars">${stars}</div>
+      <span class="wc-badge ${badge}">${badgeText}</span>
+      <div class="wc-progress"><div class="wc-progress-fill" style="width:${progress}%"></div></div>
+    `
+          if (unlocked) card.onclick = () => openWorld(w.key)
+          grid.appendChild(card)
+        })
+      }
+
+      /* ══════════════════════════════════════════════════════
+   WORLD INTRO
+══════════════════════════════════════════════════════ */
+      function openWorld(key) {
+        G.currentWorld = key
+        const data = PHONEME_DATA[key]
+
+        const phonemeTags = data.phonemes
+          .map(
+            (p) => `
+    <span class="phoneme-type ${p.type === 'plosiva' ? 'tag-plosive' : 'tag-fricative'}">${p.ph}</span>
+    <span class="phoneme-type ${p.voice ? 'tag-voiced' : 'tag-unvoiced'}">${p.voice ? 'Sonoro' : 'Surdo'}</span>
+  `
+          )
+          .join('')
+
+        const phonemeCards = data.phonemes
+          .map(
+            (p) => `
+    <div style="background:var(--card);border-radius:14px;padding:12px;border:1.5px solid var(--border);text-align:center;flex:1;min-width:80px;">
+      <span style="font-size:2rem">${p.emoji}</span>
+      <div style="font-family:'Baloo 2',cursive;font-weight:900;font-size:1.5rem;color:${p.color};text-shadow:0 0 10px ${p.color};">${p.ph}</div>
+      <div style="font-size:.7rem;color:var(--text2);">${p.label}</div>
+    </div>
+  `
+          )
+          .join('')
+
+        const articulationRows = data.phonemes
+          .map(
+            (p) => `
+    <div class="articulation-hint">
+      <strong>${p.ph}:</strong> ${p.hint}
+    </div>
+  `
+          )
+          .join('')
+
+        document.getElementById('intro-card').innerHTML = `
+    <span class="phoneme-big">${data.icon}</span>
+    <h3 style="font-family:'Baloo 2',cursive;font-weight:900;font-size:1.4rem;color:var(--text);margin:8px 0 4px;">${data.name}</h3>
+    <p style="font-size:.85rem;color:var(--text2);margin-bottom:10px;">${data.description}</p>
+    <div style="margin:8px 0;">${phonemeTags}</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">${phonemeCards}</div>
+    <div style="margin-top:12px;text-align:left;">${articulationRows}</div>
+    <div style="background:var(--card);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.8rem;color:var(--text2);line-height:1.5;border-top:2px solid var(--border);">
+      🎯 <strong style="color:var(--text);">Objetivo:</strong> ${data.tip}
+    </div>
+  `
+
+        showScreen('intro')
+      }
+
+      /* ══════════════════════════════════════════════════════
+   GAME START
+══════════════════════════════════════════════════════ */
+      function startGame() {
+        const data = PHONEME_DATA[G.currentWorld]
+        G.questions = shuffle([...data.questions])
+        G.qIdx = 0
+        G.correct = 0
+        G.wrong = 0
+        G.earnedXP = 0
+        G.phonemeStats = {}
+        G.answered = false
+        stopSpeech()
+        showScreen('game')
+        renderQuestion()
+      }
+
+      function replayLevel() {
+        startGame()
+      }
+
+      function nextLevel() {
+        const curr = WORLD_LIST.findIndex((w) => w.key === G.currentWorld)
+        const next = WORLD_LIST[curr + 1]
+        if (next) openWorld(next.key)
+        else goToMap()
+      }
+
+      function exitGame() {
+        stopSpeech()
+        showScreen('map')
+      }
+
+      /* ══════════════════════════════════════════════════════
+   RENDER QUESTION
+══════════════════════════════════════════════════════ */
+      const TYPE_LABELS = {
+        escuta_escolhe: '🎧 Escute e Escolha',
+        igual_diferente: '🔄 Igual ou Diferente?',
+        par_minimo: '⚔️ Par Mínimo',
+        inicio: '🔡 Qual o Início?',
+        contagem: '✋ Conta Sílabas',
+      }
+
+      function renderQuestion() {
+        const q = G.questions[G.qIdx]
+        G.answered = false
+        G.playCount = 0
+
+        // progress
+        const pct = (G.qIdx / G.questions.length) * 100
+        document.getElementById('progress-fill').style.width = pct + '%'
+        document.getElementById('q-counter').textContent =
+          `${G.qIdx + 1}/${G.questions.length}`
+
+        // challenge card
+        document.getElementById('challenge-type-tag').textContent =
+          TYPE_LABELS[q.type] || '🎧 Desafio'
+        document.getElementById('challenge-question').innerHTML = q.text
+
+        // play btn reset
+        const pb = document.getElementById('play-btn')
+        pb.classList.remove('playing')
+        document.getElementById('play-icon').textContent = '▶️'
+        document.getElementById('play-hint').textContent = 'Toque para ouvir'
+        document.getElementById('play-count').style.display = 'none'
+        document.getElementById('wave-viz').classList.remove('active')
+
+        // build options
+        const grid = document.getElementById('options-grid')
+        grid.innerHTML = ''
+        const optCount = q.opts.length
+        grid.className =
+          'options-grid ' +
+          (optCount <= 2 ? 'opts-2' : optCount === 3 ? 'opts-3' : 'opts-4')
+
+        q.opts.forEach((opt) => {
+          const btn = document.createElement('button')
+          btn.className = 'opt'
+          btn.dataset.opt = opt
+          btn.onclick = () => answerQ(opt, btn)
+
+          // parse: emoji + label
+          const parts = opt.split(' ')
+          const hasEmoji = /\p{Emoji}/u.test(parts[0])
+          const emoji = hasEmoji ? parts[0] : ''
+          const label = hasEmoji ? parts.slice(1).join(' ') : opt
+
+          btn.innerHTML = `
+      ${emoji ? `<span class="opt-emoji">${emoji}</span>` : ''}
+      <span class="opt-label">${label}</span>
+      <span class="opt-result-badge" id="badge_${opt.replace(/\s/g, '_')}"></span>
+    `
+          grid.appendChild(btn)
+        })
+
+        // auto-play
+        setTimeout(() => playSound(), 700)
+      }
+
+      /* ══════════════════════════════════════════════════════
+   SPEECH
+══════════════════════════════════════════════════════ */
+      function playSound() {
+        if (G.answered) return
+        G.playCount++
+        const badge = document.getElementById('play-count')
+        badge.style.display = 'flex'
+        badge.textContent = G.playCount
+        const q = G.questions[G.qIdx]
+        speak(q.sound)
+      }
+
+      function speak(text, rate = 0.82) {
+        stopSpeech()
+        const utter = new SpeechSynthesisUtterance(text)
+        utter.lang = 'pt-BR'
+        utter.rate = rate
+        utter.pitch = 1.05
+        utter.onstart = () => {
+          document.getElementById('play-btn').classList.add('playing')
+          document.getElementById('wave-viz').classList.add('active')
+          document.getElementById('play-icon').textContent = '🔊'
+          document.getElementById('play-hint').textContent = 'Ouvindo...'
+        }
+        utter.onend = utter.onerror = () => {
+          document.getElementById('play-btn').classList.remove('playing')
+          document.getElementById('wave-viz').classList.remove('active')
+          document.getElementById('play-icon').textContent = '▶️'
+          document.getElementById('play-hint').textContent =
+            'Toque para ouvir de novo'
+        }
+        window.speechSynthesis.speak(utter)
+      }
+
+      function stopSpeech() {
+        window.speechSynthesis?.cancel()
+      }
+
+      /* ══════════════════════════════════════════════════════
+   ANSWER
+══════════════════════════════════════════════════════ */
+      function answerQ(chosen, btn) {
+        if (G.answered) return
+        G.answered = true
+        stopSpeech()
+
+        const q = G.questions[G.qIdx]
+        const ok = chosen === q.answer
+
+        // disable all opts
+        document.querySelectorAll('.opt').forEach((b) => {
+          b.disabled = true
+          if (b.dataset.opt === q.answer) {
+            b.classList.add('state-correct')
+            b.querySelector('.opt-result-badge').textContent = '✅'
+          }
+        })
+        if (!ok) {
+          btn.classList.add('state-wrong')
+          btn.querySelector('.opt-result-badge').textContent = '❌'
+        }
+
+        // phoneme stats
+        const ph = q.phoneme
+        if (!G.phonemeStats[ph]) G.phonemeStats[ph] = { ok: 0, miss: 0 }
+        if (ok) {
+          G.correct++
+          G.phonemeStats[ph].ok++
+        } else {
+          G.wrong++
+          G.phonemeStats[ph].miss++
+          G.lives = Math.max(0, G.lives - 1)
+        }
+
+        const xpEarned = ok ? Math.max(8, 20 - G.playCount * 3) : 0
+        G.earnedXP += xpEarned
+
+        showFeedback(ok, q, xpEarned)
+        updateHUD()
+
+        setTimeout(() => {
+          hideFeedback()
+          G.qIdx++
+          if (G.qIdx >= G.questions.length || G.lives === 0) {
+            showResults()
+          } else {
+            renderQuestion()
+          }
+        }, 2200)
+      }
+
+      /* ══════════════════════════════════════════════════════
+   FEEDBACK
+══════════════════════════════════════════════════════ */
+      function showFeedback(ok, q, xp) {
+        const box = document.getElementById('feedback-box')
+        box.className = 'feedback-box ' + (ok ? 'fb-ok' : 'fb-bad')
+        document.getElementById('fb-emoji').textContent = ok
+          ? ['🎉', '⭐', '🥳', '🔥', '🏆', '✨'][Math.floor(Math.random() * 6)]
+          : ['😅', '💪', '🤔', '🎧'][Math.floor(Math.random() * 4)]
+        document.getElementById('fb-title').textContent = ok
+          ? CHEERS_OK[Math.floor(Math.random() * CHEERS_OK.length)]
+          : CHEERS_BAD[Math.floor(Math.random() * CHEERS_BAD.length)]
+        document.getElementById('fb-sub').textContent = ok
+          ? `Você identificou corretamente o fonema ${q.phoneme}!`
+          : `A resposta correta era: ${q.answer}`
+        document.getElementById('fb-phoneme-tip').innerHTML =
+          `<strong>📚 Fonética:</strong> ${q.tip}`
+        document.getElementById('fb-xp').textContent = ok
+          ? `+${xp} XP ganhos!`
+          : ''
+        document.getElementById('feedback-layer').classList.add('show')
+
+        if (ok) {
+          launchConfetti(20)
+          spawnXP(xp)
+          // update total XP and maybe level up
+          G.xp += xp
+          const newLevel = Math.floor(G.xp / 100) + 1
+          if (newLevel > G.level) {
+            G.level = newLevel
+            setTimeout(() => showLevelUp(), 2500)
+          }
+          updateHUD()
+        }
+      }
+
+      function hideFeedback() {
+        document.getElementById('feedback-layer').classList.remove('show')
+      }
+
+      /* ══════════════════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════════════════ */
+      function showResults() {
+        stopSpeech()
+        G.worldsDone.add(G.currentWorld)
+
+        const pct = G.correct / G.questions.length
+        let title, sub, stars
+        if (pct === 1) {
+          title = '🏆 Perfeito!'
+          sub = 'Você acertou tudo! Incrível!'
+          stars = 3
+        } else if (pct >= 0.75) {
+          title = '🌟 Muito bem!'
+          sub = 'Ótimo trabalho! Continue assim!'
+          stars = 3
+        } else if (pct >= 0.5) {
+          title = '👍 Bom progresso!'
+          sub = 'Você está melhorando muito!'
+          stars = 2
+        } else {
+          title = '💪 Continue!'
+          sub = 'Pratique mais — você consegue!'
+          stars = 1
+        }
+
+        document.getElementById('res-avatar').textContent = G.avatar
+        document.getElementById('res-title').textContent = title
+        document.getElementById('res-sub').textContent = sub
+        document.getElementById('res-correct').textContent = G.correct
+        document.getElementById('res-wrong').textContent = G.wrong
+        document.getElementById('res-xp').textContent = G.earnedXP
+
+        // stars animation
+        ;['star1', 'star2', 'star3'].forEach((id, i) => {
+          const el = document.getElementById(id)
+          el.className = 'star-item'
+          if (i < stars)
+            setTimeout(() => el.classList.add('lit'), 400 + i * 350)
+        })
+
+        // phoneme report
+        const report = document.getElementById('phoneme-report')
+        const statsEntries = Object.entries(G.phonemeStats)
+        if (statsEntries.length) {
+          report.innerHTML =
+            '<div class="pr-title">📊 Relatório por Fonema</div>' +
+            statsEntries
+              .map(([ph, s]) => {
+                const total = s.ok + s.miss
+                const pctOk = Math.round((s.ok / total) * 100)
+                const color =
+                  pctOk >= 80
+                    ? 'var(--correct)'
+                    : pctOk >= 50
+                      ? 'var(--accent2)'
+                      : 'var(--wrong)'
+                return `<div class="pr-row">
+          <div class="pr-ph">${ph}</div>
+          <div class="pr-bar-track"><div class="pr-bar-fill" style="width:${pctOk}%;background:${color}"></div></div>
+          <div class="pr-pct">${pctOk}%</div>
+        </div>`
+              })
+              .join('')
+        } else {
+          report.style.display = 'none'
+        }
+
+        document.getElementById('fono-tip').innerHTML =
+          FONO_TIPS[G.currentWorld] || ''
+
+        showScreen('results')
+        if (pct >= 0.75) launchConfetti(60)
+      }
+
+      /* ══════════════════════════════════════════════════════
+   LEVEL UP
+══════════════════════════════════════════════════════ */
+      function showLevelUp() {
+        document.getElementById('modal-title').textContent =
+          'NÍVEL ' + G.level + '!'
+        document.getElementById('modal-sub').textContent =
+          `Você chegou ao nível ${G.level}! Continue jogando!`
+        document.getElementById('levelup-modal').classList.add('show')
+        launchConfetti(80)
+      }
+      function closeModal() {
+        document.getElementById('levelup-modal').classList.remove('show')
+      }
+
+      /* ══════════════════════════════════════════════════════
+   FX
+══════════════════════════════════════════════════════ */
+      function launchConfetti(n = 30) {
+        const colors = [
+          '#ffd740',
+          '#00e5ff',
+          '#4dff91',
+          '#ff5fa2',
+          '#b96fff',
+          '#ff6d00',
+          '#ff4081',
+        ]
+        for (let i = 0; i < n; i++) {
+          setTimeout(() => {
+            const c = document.createElement('div')
+            c.className = 'confetti'
+            const sz = Math.random() * 10 + 5
+            c.style.cssText = `
+        width:${sz}px;height:${sz}px;
+        left:${Math.random() * 100}%;
+        top:-10px;
+        background:${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+        animation:cFall ${Math.random() * 2 + 1.2}s ${Math.random() * 0.5}s ease forwards;
+      `
+            document.body.appendChild(c)
+            setTimeout(() => c.remove(), 3000)
+          }, Math.random() * 500)
+        }
+      }
+
+      function spawnXP(xp) {
+        const el = document.createElement('div')
+        el.className = 'xp-burst'
+        el.textContent = '+' + xp + ' XP'
+        el.style.cssText = `left:${40 + Math.random() * 20}%;top:${30 + Math.random() * 20}%;`
+        document.body.appendChild(el)
+        setTimeout(() => el.remove(), 1300)
+      }
+
+      function showToast(msg) {
+        const t = document.createElement('div')
+        t.className = 'toast'
+        t.textContent = msg
+        document.body.appendChild(t)
+        setTimeout(() => t.remove(), 2700)
+      }
+
+      /* ══════════════════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════════════════ */
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[arr[i], arr[j]] = [arr[j], arr[i]]
+        }
+        return arr
+      }
+
+      /* ══════════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════════ */
+      updateHUD()
+    </script>
+  </body>
+</html>
